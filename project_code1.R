@@ -14,4 +14,13 @@ all_join <- flights %>%
   left_join(airports, by=c("dest" = "faa")) %>%
   rename(airport_name = name)
 
+# Find flight duration in hours
+transformed_data <- all_join %>%
+  mutate(flight_duration = air_time/60)
+
+#Analyzing average flight duration and number of flights for each airline and airport combination
+analysis_output <- transformed_data %>%
+  group_by(airline_name, airport_name) %>%
+  summarize(avg_flight_duration = mean(flight_duration, na.rm = TRUE), count = n()) %>%
+  ungroup()
 
